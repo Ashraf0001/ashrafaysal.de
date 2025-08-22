@@ -1,0 +1,93 @@
+.profile-image {
+  width: 280px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  /* Feather the edges so the portrait blends with the background */
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 95%);
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 95%);
+  -webkit-mask-size: 140% 140%;
+  mask-size: 140% 140%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.profile-image:hover {
+  transform: scale(1.01);
+  opacity: 0.92;
+}
+
+/* Grid Layout on index page */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.text-intro-grid {
+  grid-column: 1 / 2;
+  padding-right: 20px;
+}
+
+.profile-image-grid {
+  grid-column: 2 / 3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .profile-image {
+    width: 100%;
+    max-width: 350px;
+    height: 400px;
+    margin: 0 auto;
+  }
+
+  .text-intro-grid {
+    grid-row: 2;
+    grid-column: 1;
+    padding-right: 0;
+  }
+
+  .profile-image-grid {
+    grid-row: 1;
+    grid-column: 1;
+    justify-content: center; /* Center image on mobile */
+  }
+}
+
+/* Add styles for larger screens */
+@media screen and (min-width: 1200px) {
+  .grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .profile-image {
+    width: 400px;
+    height: 500px;
+  }
+}
+
+/* Blend portrait into background for better visual integration */
+[data-md-color-scheme="default"] .profile-image {
+  mix-blend-mode: multiply;
+}
+
+[data-md-color-scheme="slate"] .profile-image {
+  mix-blend-mode: screen;
+}
